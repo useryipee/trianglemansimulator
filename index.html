@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triangle Man Simulator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #111;
+        color: white;
+        margin-top: 50px;
+    }
+    #gameBox {
+        background: #222;
+        padding: 30px;
+        border-radius: 15px;
+        display: inline-block;
+        width: 400px;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .illegal {
+        background: red;
+        color: white;
+    }
+    .notIllegal {
+        background: green;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<h1>🔺 Triangle Man Simulator</h1>
+
+<div id="gameBox">
+    <p id="scenario">Loading...</p>
+    <button class="illegal" onclick="choose(true)">That's illegal</button>
+    <button class="notIllegal" onclick="choose(false)">That's not illegal</button>
+</div>
+
+<script>
+const scenarios = [
+    "Stealing candy from a baby",
+    "Jaywalking across the street",
+    "Eating pizza with pineapple",
+    "Downloading games illegally",
+    "Throwing a banana peel in public",
+    "Flying a plane without a license",
+    "Talking during a movie",
+    "Breaking into a house",
+    "Not doing your homework",
+    "Speeding in a school zone",
+    "Using a public image",
+    "Watching youtube",
+    "Just existing",
+    "Getting ragebaited",
+    "Not supporting triangle man's football team",
+];
+
+let index = 0;
+let allIllegal = true;
+
+function loadScenario() {
+    if (index >= scenarios.length) {
+        if (allIllegal) {
+            document.getElementById("gameBox").innerHTML = "<h2>🏆 YOU WIN!</h2><p>Triangle Man is proud.</p>";
+        } else {
+            document.getElementById("gameBox").innerHTML = "<h2>😭 YOU LOSE</h2><p>You failed Triangle Man.</p>";
+        }
+        return;
+    }
+
+    document.getElementById("scenario").innerText = scenarios[index];
+}
+
+function choose(isIllegal) {
+    if (!isIllegal) {
+        allIllegal = false;
+    }
+    index++;
+    loadScenario();
+}
+
+loadScenario();
+</script>
+
+</body>
+</html>
